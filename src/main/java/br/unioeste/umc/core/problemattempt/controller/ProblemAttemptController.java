@@ -1,0 +1,40 @@
+package br.unioeste.umc.core.problemattempt.controller;
+
+import br.unioeste.umc.core.problem.service.ProblemService;
+import br.unioeste.umc.core.problemattempt.domain.entity.ProblemAttempt;
+import br.unioeste.umc.core.problemattempt.service.ProblemAttemptService;
+import br.unioeste.umc.core.problemset.service.ProblemSetService;
+import br.unioeste.umc.utils.HttpUtils;
+import lombok.AllArgsConstructor;
+import org.springframework.http.ResponseEntity;
+import org.springframework.web.bind.annotation.*;
+import org.springframework.web.util.UriComponentsBuilder;
+
+import java.util.List;
+
+@RestController
+@RequestMapping("problem-attempt")
+@AllArgsConstructor
+public class ProblemAttemptController {
+    private final ProblemAttemptService problemAttemptService;
+    private final ProblemService problemService;
+    private final ProblemSetService problemSetService;
+
+    @GetMapping
+    public ResponseEntity<List<ProblemAttempt>> findAll() {
+        return ResponseEntity.ok(problemAttemptService.findAll());
+    }
+
+    @PostMapping
+    public ResponseEntity<ProblemAttempt> create(UriComponentsBuilder uriComponentsBuilder, @RequestBody ProblemAttempt problemAttempt) {
+        if (problemAttempt.getProblem().getId() == null){
+            if(problemAttempt.getProblem().getProblemSet().getId() == null){
+                problemSetService.save(problemAttempt.getProblem().getProblemSet());
+            }
+            problemService.save(problemAttempt.getProblem());
+        }
+
+        problemAttemptService.save(problemAttempt);
+        return ResponseEntity.created(HttpUtils.getCreatedPath(uriComponentsBuilder)).body(problemAttempt);
+    }
+}
