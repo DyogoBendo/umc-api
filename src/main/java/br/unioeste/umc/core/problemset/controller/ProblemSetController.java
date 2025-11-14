@@ -1,9 +1,13 @@
 package br.unioeste.umc.core.problemset.controller;
 
+import br.unioeste.umc.core.problemset.domain.dto.ProblemSetFilterDTO;
 import br.unioeste.umc.core.problemset.domain.entity.ProblemSet;
 import br.unioeste.umc.core.problemset.service.ProblemSetService;
-import br.unioeste.umc.utils.HttpUtils;
+import br.unioeste.umc.common.utils.HttpUtils;
 import lombok.AllArgsConstructor;
+import org.springframework.data.domain.Page;
+import org.springframework.data.domain.Pageable;
+import org.springframework.data.jpa.domain.Specification;
 import org.springframework.http.ResponseEntity;
 import org.springframework.web.bind.annotation.*;
 import org.springframework.web.util.UriComponentsBuilder;
@@ -17,8 +21,9 @@ public class ProblemSetController {
     private final ProblemSetService  problemSetService;
 
     @GetMapping
-    public ResponseEntity<List<ProblemSet>> list(){
-        return ResponseEntity.ok(problemSetService.findAll());
+    public ResponseEntity<List<ProblemSet>> list(ProblemSetFilterDTO filterDTO){
+        Specification<ProblemSet> problemSetSpecification = problemSetService.getSpecification(filterDTO);
+        return ResponseEntity.ok(problemSetService.list(problemSetSpecification));
     }
 
     @PostMapping

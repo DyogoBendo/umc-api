@@ -2,7 +2,7 @@ package br.unioeste.umc.core.competitor.controller;
 
 import br.unioeste.umc.core.competitor.domain.entity.Competitor;
 import br.unioeste.umc.core.competitor.service.CompetitorService;
-import br.unioeste.umc.utils.HttpUtils;
+import br.unioeste.umc.common.utils.HttpUtils;
 import lombok.AllArgsConstructor;
 import org.springframework.http.ResponseEntity;
 import org.springframework.web.bind.annotation.*;

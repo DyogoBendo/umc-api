@@ -4,7 +4,7 @@ import br.unioeste.umc.core.problem.service.ProblemService;
 import br.unioeste.umc.core.problemattempt.domain.entity.ProblemAttempt;
 import br.unioeste.umc.core.problemattempt.service.ProblemAttemptService;
 import br.unioeste.umc.core.problemset.service.ProblemSetService;
-import br.unioeste.umc.utils.HttpUtils;
+import br.unioeste.umc.common.utils.HttpUtils;
 import lombok.AllArgsConstructor;
 import org.springframework.http.ResponseEntity;
 import org.springframework.web.bind.annotation.*;

@@ -1,9 +1,12 @@
 package br.unioeste.umc.core.platform.controller;
 
+import br.unioeste.umc.common.specification.SpecificationHelper;
+import br.unioeste.umc.core.platform.domain.dto.PlatformFilterDTO;
 import br.unioeste.umc.core.platform.domain.entity.Platform;
 import br.unioeste.umc.core.platform.service.PlatformService;
-import br.unioeste.umc.utils.HttpUtils;
+import br.unioeste.umc.common.utils.HttpUtils;
 import lombok.AllArgsConstructor;
+import org.springframework.data.jpa.domain.Specification;
 import org.springframework.http.ResponseEntity;
 import org.springframework.web.bind.annotation.*;
 import org.springframework.web.util.UriComponentsBuilder;
@@ -17,8 +20,9 @@ public class PlatformController {
     private final PlatformService platformService;
 
     @GetMapping
-    public ResponseEntity<List<Platform>> list(){
-        return ResponseEntity.ok(platformService.list());
+    public ResponseEntity<List<Platform>> list(PlatformFilterDTO filter){
+        Specification<Platform> specification = platformService.getSpecification(filter);
+        return ResponseEntity.ok(platformService.list(specification));
     }
 
     @PostMapping

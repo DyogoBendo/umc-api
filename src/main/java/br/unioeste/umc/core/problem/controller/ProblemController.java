@@ -1,13 +1,16 @@
 package br.unioeste.umc.core.problem.controller;
 
+import br.unioeste.umc.common.specification.SpecificationHelper;
 import br.unioeste.umc.core.problem.domain.dto.ProblemCreateDTO;
+import br.unioeste.umc.core.problem.domain.dto.ProblemFilterDTO;
 import br.unioeste.umc.core.problem.domain.entity.Problem;
 import br.unioeste.umc.core.problem.service.ProblemService;
 import br.unioeste.umc.core.problem.service.mapper.ProblemCreateDTOMapper;
 import br.unioeste.umc.core.problemset.domain.entity.ProblemSet;
 import br.unioeste.umc.core.problemset.service.ProblemSetService;
-import br.unioeste.umc.utils.HttpUtils;
+import br.unioeste.umc.common.utils.HttpUtils;
 import lombok.AllArgsConstructor;
+import org.springframework.data.jpa.domain.Specification;
 import org.springframework.http.ResponseEntity;
 import org.springframework.web.bind.annotation.*;
 import org.springframework.web.util.UriComponentsBuilder;
@@ -22,8 +25,9 @@ public class ProblemController {
     private final ProblemSetService problemSetService;
 
     @GetMapping
-    public ResponseEntity<List<Problem>> list(){
-        return ResponseEntity.ok(problemService.findAll());
+    public ResponseEntity<List<Problem>> list(ProblemFilterDTO filterDTO){
+        Specification<Problem> specification = problemService.getSpecification(filterDTO);
+        return ResponseEntity.ok(problemService.list(specification));
     }
 
     @PostMapping
