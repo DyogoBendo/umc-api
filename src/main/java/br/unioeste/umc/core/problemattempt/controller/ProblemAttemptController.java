@@ -1,5 +1,6 @@
 package br.unioeste.umc.core.problemattempt.controller;
 
+import br.unioeste.umc.core.platform.service.PlatformService;
 import br.unioeste.umc.core.problem.service.ProblemService;
 import br.unioeste.umc.core.problemattempt.domain.entity.ProblemAttempt;
 import br.unioeste.umc.core.problemattempt.service.ProblemAttemptService;
@@ -19,6 +20,7 @@ public class ProblemAttemptController {
     private final ProblemAttemptService problemAttemptService;
     private final ProblemService problemService;
     private final ProblemSetService problemSetService;
+    private final PlatformService platformService;
 
     @GetMapping
     public ResponseEntity<List<ProblemAttempt>> findAll() {
@@ -27,6 +29,9 @@ public class ProblemAttemptController {
 
     @PostMapping
     public ResponseEntity<ProblemAttempt> create(UriComponentsBuilder uriComponentsBuilder, @RequestBody ProblemAttempt problemAttempt) {
+        if(problemAttempt.getPlatform().getId() == null){
+            platformService.save(problemAttempt.getPlatform());
+        }
         if (problemAttempt.getProblem().getId() == null){
             if(problemAttempt.getProblem().getProblemSet().getId() == null){
                 problemSetService.save(problemAttempt.getProblem().getProblemSet());
