@@ -10,4 +10,5 @@ import lombok.Setter;
 public class ProblemFilterDTO {
     private String title;
     private String problemSetName;
+    private Long problemSetId;
 }

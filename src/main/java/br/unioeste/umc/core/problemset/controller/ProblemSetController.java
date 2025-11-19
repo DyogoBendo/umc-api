@@ -32,4 +32,11 @@ public class ProblemSetController {
         problemSetService.save(problemSet);
         return ResponseEntity.created(HttpUtils.getCreatedPath(uriComponentsBuilder)).body(problemSet);
     }
+
+    @GetMapping("/{id}")
+    public ResponseEntity<ProblemSet> get(@PathVariable Long id){
+        ProblemSet problemSet =  problemSetService.findById(id);
+        if(problemSet == null) return ResponseEntity.notFound().build();
+        return ResponseEntity.ok(problemSet);
+    }
 }

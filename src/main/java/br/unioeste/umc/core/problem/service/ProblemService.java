@@ -34,6 +34,9 @@ public class ProblemService {
         Specification<Problem> problemSetNameSpecification =
                 new BaseSpecification<>(SpecificationHelper.generateInnerLikeCriteria("problemSet.name", filterDTO.getProblemSetName()));
 
-        return nameSpecification.and(problemSetNameSpecification);
+        Specification<Problem> problemSetIdSpecification =
+                new BaseSpecification<>(SpecificationHelper.generateEqualsCriteria("problemSet.id", filterDTO.getProblemSetId()));
+
+        return nameSpecification.and(problemSetNameSpecification).and(problemSetIdSpecification);
     }
 }

@@ -14,7 +14,7 @@ import org.springframework.web.util.UriComponentsBuilder;
 import java.util.List;
 
 @RestController
-@RequestMapping("problem-attempt")
+@RequestMapping("/problem-attempt")
 @AllArgsConstructor
 public class ProblemAttemptController {
     private final ProblemAttemptService problemAttemptService;
