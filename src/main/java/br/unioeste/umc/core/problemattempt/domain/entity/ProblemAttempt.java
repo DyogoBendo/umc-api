@@ -1,5 +1,6 @@
 package br.unioeste.umc.core.problemattempt.domain.entity;
 
+import br.unioeste.umc.core.contestparticipation.domain.entity.ContestParticipation;
 import br.unioeste.umc.core.platform.domain.entity.Platform;
 import br.unioeste.umc.core.problem.domain.entity.Problem;
 import br.unioeste.umc.core.competitor.domain.entity.Competitor;
@@ -32,7 +33,11 @@ public class ProblemAttempt {
     private Integer time;
     private Integer wa;
     private Boolean neededHelp;
+    private Boolean solved;
 
     @ManyToMany
     private List<Topic> topics;
+
+    @ManyToOne
+    private ContestParticipation contestParticipation;
 }
