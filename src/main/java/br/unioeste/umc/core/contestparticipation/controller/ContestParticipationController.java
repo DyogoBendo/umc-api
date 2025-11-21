@@ -5,6 +5,8 @@ import br.unioeste.umc.core.contestparticipation.domain.dto.ContestParticipation
 import br.unioeste.umc.core.contestparticipation.domain.entity.ContestParticipation;
 import br.unioeste.umc.core.contestparticipation.mapper.ContestParticipationFormDTOMapper;
 import br.unioeste.umc.core.contestparticipation.service.ContestParticipationService;
+import br.unioeste.umc.core.contestproblem.domain.entity.ContestProblem;
+import br.unioeste.umc.core.contestproblem.service.ContestProblemService;
 import br.unioeste.umc.core.platform.service.PlatformService;
 import br.unioeste.umc.core.problem.domain.entity.Problem;
 import br.unioeste.umc.core.problem.service.ProblemService;
@@ -16,14 +18,9 @@ import br.unioeste.umc.core.topic.domain.entity.Topic;
 import br.unioeste.umc.core.topic.service.TopicService;
 import lombok.AllArgsConstructor;
 import org.springframework.http.ResponseEntity;
-import org.springframework.web.bind.annotation.PostMapping;
-import org.springframework.web.bind.annotation.RequestMapping;
-import org.springframework.web.bind.annotation.RestController;
+import org.springframework.web.bind.annotation.*;
 
-import java.util.HashMap;
-import java.util.HashSet;
-import java.util.Map;
-import java.util.Set;
+import java.util.*;
 
 @RestController
 @RequestMapping("/contest-participation")
@@ -36,10 +33,15 @@ public class ContestParticipationController {
     private final ProblemAttemptService problemAttemptService;
     private final TopicService topicService;
     private final PlatformService platformService;
+    private final ContestProblemService contestProblemService;
+
     @PostMapping
-    public ResponseEntity<ContestParticipation> create(ContestParticipationFormDTO formDTO){
+    public ResponseEntity<ContestParticipation> create(@RequestBody ContestParticipationFormDTO formDTO){
+
+        boolean createdContest = false;
         if(formDTO.getContest().getId() == null){
             contestService.save(formDTO.getContest());
+            createdContest = true;
         }
 
         if(formDTO.getPlatform().getId() == null){
@@ -57,6 +59,9 @@ public class ContestParticipationController {
         }
 
         Map<String, Long> createdProblemSets = new HashMap<>();
+        List<ContestProblem> contestProblems = new ArrayList<>();
+
+        int pos = 0;
         for (ProblemAttempt problemAttempt : formDTO.getProblemAttempts()){
             if (problemAttempt.getProblem().getProblemSet() == null){
                 problemAttempt.getProblem().setProblemSet(defaultProblemSet);
@@ -72,14 +77,32 @@ public class ContestParticipationController {
                 problemService.save(problemAttempt.getProblem());
             }
 
+            if(createdContest){
+                ContestProblem contestProblem = new ContestProblem();
+                contestProblem.setContest(formDTO.getContest());
+                contestProblem.setProblem(problemAttempt.getProblem());
+                contestProblem.setPosition(pos);
+                contestProblems.add(contestProblem);
+            }
+
             for (Topic topic : problemAttempt.getTopics()) if (topic.getId() == null) topicService.save(topic);
 
             problemAttempt.setPlatform(formDTO.getPlatform());
             problemAttempt.setContestParticipation(contestParticipation);
+            problemAttempt.setDate(formDTO.getDate());
+            problemAttempt.setLink(formDTO.getLink());
             problemAttemptService.save(problemAttempt);
+            pos++;
         }
 
-        return ResponseEntity.ok(contestParticipation);
+        if(createdContest) contestProblemService.saveAll(contestProblems);
 
+        return ResponseEntity.ok(contestParticipation);
+    }
+
+    @GetMapping
+    public ResponseEntity<List<ContestParticipation>> list(){
+        List<ContestParticipation> contestParticipations = contestParticipationService.findAll();
+        return ResponseEntity.ok(contestParticipations);
     }
 }

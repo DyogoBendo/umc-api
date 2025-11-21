@@ -6,6 +6,8 @@ import lombok.AllArgsConstructor;
 import lombok.NoArgsConstructor;
 import org.springframework.stereotype.Service;
 
+import java.util.List;
+
 @Service
 @AllArgsConstructor
 public class ContestService {
@@ -17,5 +19,9 @@ public class ContestService {
 
     public void save(Contest contest){
         contestRepository.save(contest);
+    }
+
+    public List<Contest> findAll(){
+        return contestRepository.findAll();
     }
 }

@@ -5,6 +5,8 @@ import br.unioeste.umc.core.contestparticipation.repository.ContestParticipation
 import lombok.AllArgsConstructor;
 import org.springframework.stereotype.Service;
 
+import java.util.List;
+
 @Service
 @AllArgsConstructor
 public class ContestParticipationService {
@@ -12,5 +14,9 @@ public class ContestParticipationService {
 
     public void save(ContestParticipation contestParticipation){
         contestParticipationRepository.save(contestParticipation);
+    }
+
+    public List<ContestParticipation> findAll(){
+        return contestParticipationRepository.findAll();
     }
 }

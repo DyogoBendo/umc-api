@@ -5,11 +5,13 @@ import jakarta.persistence.*;
 import lombok.AllArgsConstructor;
 import lombok.Getter;
 import lombok.NoArgsConstructor;
+import lombok.ToString;
 
 import java.util.List;
 
 @Entity
 @NoArgsConstructor @AllArgsConstructor @Getter
+@ToString
 public class Contest {
     @Id
     @GeneratedValue(strategy = GenerationType.AUTO)

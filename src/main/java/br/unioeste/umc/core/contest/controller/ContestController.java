@@ -36,4 +36,10 @@ public class ContestController {
 
         return ResponseEntity.ok(contestWithProblemsDTO);
     }
+
+    @GetMapping
+    public ResponseEntity<List<Contest>> list(){
+        List<Contest> contests = contestService.findAll();
+        return ResponseEntity.ok(contests);
+    }
 }

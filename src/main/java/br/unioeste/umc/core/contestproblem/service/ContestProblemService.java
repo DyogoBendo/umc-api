@@ -28,4 +28,8 @@ public class ContestProblemService {
                 new BaseSpecification<>(SpecificationHelper.generateEqualsCriteria("contest.id", filterDTO.getContestId()));
         return contestIdSpecification;
     }
+
+    public void saveAll(List<ContestProblem> contestProblems){
+        contestProblemRepository.saveAll(contestProblems);
+    }
 }
