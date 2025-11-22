@@ -2,6 +2,7 @@ package br.unioeste.umc.core.problemattempt.controller;
 
 import br.unioeste.umc.core.platform.service.PlatformService;
 import br.unioeste.umc.core.problem.service.ProblemService;
+import br.unioeste.umc.core.problemattempt.domain.dto.ProblemAttemptFilterDTO;
 import br.unioeste.umc.core.problemattempt.domain.entity.ProblemAttempt;
 import br.unioeste.umc.core.problemattempt.service.ProblemAttemptService;
 import br.unioeste.umc.core.problemset.service.ProblemSetService;
@@ -9,6 +10,7 @@ import br.unioeste.umc.common.utils.HttpUtils;
 import br.unioeste.umc.core.topic.domain.entity.Topic;
 import br.unioeste.umc.core.topic.service.TopicService;
 import lombok.AllArgsConstructor;
+import org.springframework.data.jpa.domain.Specification;
 import org.springframework.http.ResponseEntity;
 import org.springframework.web.bind.annotation.*;
 import org.springframework.web.util.UriComponentsBuilder;
@@ -26,8 +28,10 @@ public class ProblemAttemptController {
     private final TopicService topicService;
 
     @GetMapping
-    public ResponseEntity<List<ProblemAttempt>> findAll() {
-        return ResponseEntity.ok(problemAttemptService.findAll());
+    public ResponseEntity<List<ProblemAttempt>> list(ProblemAttemptFilterDTO filterDTO) {
+        Specification<ProblemAttempt> problemAttemptSpecification = problemAttemptService.getSpecification(filterDTO);
+        List<ProblemAttempt> problemAttempts = problemAttemptService.list(problemAttemptSpecification);
+        return ResponseEntity.ok(problemAttempts);
     }
 
     @PostMapping

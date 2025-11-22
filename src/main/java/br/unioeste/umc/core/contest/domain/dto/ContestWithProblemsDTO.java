@@ -12,6 +12,6 @@ import java.util.List;
 @AllArgsConstructor @Getter @Setter @NoArgsConstructor
 public class ContestWithProblemsDTO {
     private Long id;
-    private String name;
+    private String title;
     private List<ContestProblemDTO> problems;
 }

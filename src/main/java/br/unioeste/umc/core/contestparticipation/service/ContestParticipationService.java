@@ -19,4 +19,8 @@ public class ContestParticipationService {
     public List<ContestParticipation> findAll(){
         return contestParticipationRepository.findAll();
     }
+
+    public ContestParticipation findByIdOrNull(Long id) {
+        return contestParticipationRepository.findById(id).orElse(null);
+    }
 }

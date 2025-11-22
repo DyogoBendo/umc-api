@@ -16,6 +16,7 @@ import br.unioeste.umc.core.problemset.domain.entity.ProblemSet;
 import br.unioeste.umc.core.problemset.service.ProblemSetService;
 import br.unioeste.umc.core.topic.domain.entity.Topic;
 import br.unioeste.umc.core.topic.service.TopicService;
+import jakarta.transaction.Transactional;
 import lombok.AllArgsConstructor;
 import org.springframework.http.ResponseEntity;
 import org.springframework.web.bind.annotation.*;
@@ -36,6 +37,7 @@ public class ContestParticipationController {
     private final ContestProblemService contestProblemService;
 
     @PostMapping
+    @Transactional
     public ResponseEntity<ContestParticipation> create(@RequestBody ContestParticipationFormDTO formDTO){
 
         boolean createdContest = false;
@@ -104,5 +106,12 @@ public class ContestParticipationController {
     public ResponseEntity<List<ContestParticipation>> list(){
         List<ContestParticipation> contestParticipations = contestParticipationService.findAll();
         return ResponseEntity.ok(contestParticipations);
+    }
+
+    @GetMapping("/{id}")
+    public ResponseEntity<ContestParticipation> getById(@PathVariable Long id ){
+        ContestParticipation contestParticipation = contestParticipationService.findByIdOrNull(id);
+        if(contestParticipation == null) return ResponseEntity.notFound().build();
+        return ResponseEntity.ok(contestParticipation);
     }
 }

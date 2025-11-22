@@ -1,8 +1,14 @@
 package br.unioeste.umc.core.problemattempt.service;
 
+import br.unioeste.umc.common.specification.BaseSpecification;
+import br.unioeste.umc.common.specification.SpecificationHelper;
+import br.unioeste.umc.core.contestproblem.domain.entity.ContestProblem;
+import br.unioeste.umc.core.problem.domain.entity.Problem;
+import br.unioeste.umc.core.problemattempt.domain.dto.ProblemAttemptFilterDTO;
 import br.unioeste.umc.core.problemattempt.domain.entity.ProblemAttempt;
 import br.unioeste.umc.core.problemattempt.repository.ProblemAttemptRepository;
 import lombok.AllArgsConstructor;
+import org.springframework.data.jpa.domain.Specification;
 import org.springframework.stereotype.Service;
 
 import java.util.List;
@@ -12,8 +18,14 @@ import java.util.List;
 public class ProblemAttemptService {
     private final ProblemAttemptRepository problemAttemptRepository;
 
-    public List<ProblemAttempt> findAll() {
-        return problemAttemptRepository.findAll();
+    public Specification<ProblemAttempt> getSpecification(ProblemAttemptFilterDTO filterDTO){
+        Specification<ProblemAttempt> contestParticipationIdSpecification =
+                new BaseSpecification<>(SpecificationHelper.generateEqualsCriteria("contestParticipation.id", filterDTO.getContestParticipationId()));
+        return contestParticipationIdSpecification;
+    }
+
+    public List<ProblemAttempt> list(Specification<ProblemAttempt> specification) {
+        return problemAttemptRepository.findAll(specification);
     }
 
     public void save(ProblemAttempt problemAttempt) {

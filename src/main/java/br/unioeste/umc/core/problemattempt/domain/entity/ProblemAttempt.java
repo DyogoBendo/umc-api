@@ -34,6 +34,10 @@ public class ProblemAttempt {
     private Integer wa;
     private Boolean neededHelp;
     private Boolean solved;
+    private Integer theoryDifficulty;
+    private Integer observationDifficulty;
+    private Integer implementationDifficulty;
+    private Integer generalDifficulty;
 
     @ManyToMany
     private List<Topic> topics;
