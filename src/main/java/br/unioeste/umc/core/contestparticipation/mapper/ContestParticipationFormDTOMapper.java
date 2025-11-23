@@ -11,6 +11,7 @@ public class ContestParticipationFormDTOMapper {
         contestParticipation.setDate(formDTO.getDate());
         contestParticipation.setPlatform(formDTO.getPlatform());
         contestParticipation.setLink(formDTO.getLink());
+        contestParticipation.setEntryType(formDTO.getEntryType());
         return contestParticipation;
     }
 }

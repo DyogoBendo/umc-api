@@ -93,6 +93,7 @@ public class ContestParticipationController {
             problemAttempt.setContestParticipation(contestParticipation);
             problemAttempt.setDate(formDTO.getDate());
             problemAttempt.setLink(formDTO.getLink());
+            problemAttempt.setEntryType(formDTO.getEntryType());
             problemAttemptService.save(problemAttempt);
             pos++;
         }

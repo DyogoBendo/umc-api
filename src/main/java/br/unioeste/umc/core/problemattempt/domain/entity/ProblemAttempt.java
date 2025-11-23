@@ -1,6 +1,7 @@
 package br.unioeste.umc.core.problemattempt.domain.entity;
 
 import br.unioeste.umc.core.contestparticipation.domain.entity.ContestParticipation;
+import br.unioeste.umc.core.entrytype.domain.entity.EntryType;
 import br.unioeste.umc.core.platform.domain.entity.Platform;
 import br.unioeste.umc.core.problem.domain.entity.Problem;
 import br.unioeste.umc.core.competitor.domain.entity.Competitor;
@@ -43,5 +44,8 @@ public class ProblemAttempt {
     private List<Topic> topics;
 
     @ManyToOne
-    private ContestParticipation contestParticipation;
+    private ContestParticipation    contestParticipation;
+
+    @ManyToOne
+    private EntryType entryType;
 }

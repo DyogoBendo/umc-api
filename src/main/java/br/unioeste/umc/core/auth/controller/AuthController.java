@@ -11,7 +11,6 @@ import org.springframework.http.ResponseEntity;
 import org.springframework.security.authentication.AuthenticationManager;
 import org.springframework.security.authentication.UsernamePasswordAuthenticationToken;
 import org.springframework.security.core.Authentication;
-import org.springframework.security.core.userdetails.User;
 import org.springframework.security.crypto.bcrypt.BCryptPasswordEncoder;
 import org.springframework.web.bind.annotation.PostMapping;
 import org.springframework.web.bind.annotation.RequestBody;
@@ -29,10 +28,11 @@ public class AuthController {
     @PostMapping("/login")
     public ResponseEntity<LoginResponseDTO> login(@RequestBody AuthenticationDTO data){
         UsernamePasswordAuthenticationToken usernamePassword = new UsernamePasswordAuthenticationToken(data.getUsername(), data.getPassword());
-        System.out.println(usernamePassword);
         Authentication auth = this.authenticationManager.authenticate(usernamePassword);
         String token = tokenService.generateToken((Competitor) auth.getPrincipal());
-        return ResponseEntity.ok(new LoginResponseDTO(token));
+        Competitor competitor = repository.findByUsername(data.getUsername());
+
+        return ResponseEntity.ok(new LoginResponseDTO(token, competitor));
     }
 
     @PostMapping("/register")

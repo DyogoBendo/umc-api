@@ -7,5 +7,5 @@ import org.springframework.stereotype.Repository;
 
 @Repository
 public interface CompetitorRepository extends JpaRepository<Competitor, Integer> {
-    UserDetails findByUsername(String username);
+    Competitor findByUsername(String username);
 }

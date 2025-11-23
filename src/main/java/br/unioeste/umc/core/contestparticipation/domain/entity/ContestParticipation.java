@@ -2,6 +2,7 @@ package br.unioeste.umc.core.contestparticipation.domain.entity;
 
 import br.unioeste.umc.core.competitor.domain.entity.Competitor;
 import br.unioeste.umc.core.contest.domain.entity.Contest;
+import br.unioeste.umc.core.entrytype.domain.entity.EntryType;
 import br.unioeste.umc.core.platform.domain.entity.Platform;
 import jakarta.persistence.*;
 import lombok.AllArgsConstructor;
@@ -31,4 +32,7 @@ public class ContestParticipation {
 
     private LocalDate date;
     private String link;
+
+    @ManyToOne
+    private EntryType entryType;
 }
