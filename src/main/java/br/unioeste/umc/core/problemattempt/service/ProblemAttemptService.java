@@ -21,7 +21,14 @@ public class ProblemAttemptService {
     public Specification<ProblemAttempt> getSpecification(ProblemAttemptFilterDTO filterDTO){
         Specification<ProblemAttempt> contestParticipationIdSpecification =
                 new BaseSpecification<>(SpecificationHelper.generateEqualsCriteria("contestParticipation.id", filterDTO.getContestParticipationId()));
-        return contestParticipationIdSpecification;
+        Specification<ProblemAttempt> startDateSpecification =
+                new BaseSpecification<>(SpecificationHelper.generateGreaterThanCriteria("date", filterDTO.getStartDate()));
+        Specification<ProblemAttempt> endDateSpecification =
+                new BaseSpecification<>(SpecificationHelper.generateLessThanCriteria("date", filterDTO.getEndDate()));
+        Specification<ProblemAttempt> competitorIdSpecification =
+                new BaseSpecification<>(SpecificationHelper.generateEqualsCriteria("competitor.id", filterDTO.getCompetitorId()));
+
+        return contestParticipationIdSpecification.and(startDateSpecification).and(endDateSpecification).and(competitorIdSpecification);
     }
 
     public List<ProblemAttempt> list(Specification<ProblemAttempt> specification) {

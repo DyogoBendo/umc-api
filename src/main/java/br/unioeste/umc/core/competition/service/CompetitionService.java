@@ -31,7 +31,10 @@ public class CompetitionService {
     public Double calculateScore(ProblemAttempt problemAttempt, CompetitionEntryType competitionEntryType){
         if(problemAttempt.getEntryType() != competitionEntryType.getEntryType()) return 0d;
         Double difficulty = Math.pow(Math.E, problemAttempt.getGeneralDifficulty()) * competitionEntryType.getDifficultyA() + competitionEntryType.getDifficultyB();
-        Double time = Math.log(problemAttempt.getTime()) * competitionEntryType.getTimeA() + competitionEntryType.getTimeB();
+
+        double timeLog = Math.log(problemAttempt.getTime());
+        if (timeLog < 0) timeLog = 0;
+        Double time =  timeLog * competitionEntryType.getTimeA() + competitionEntryType.getTimeB();
         return difficulty + time;
     }
 }

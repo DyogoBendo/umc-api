@@ -16,6 +16,7 @@ import br.unioeste.umc.core.problemattempt.service.ProblemAttemptService;
 import lombok.AllArgsConstructor;
 import org.springframework.data.jpa.domain.Specification;
 import org.springframework.http.ResponseEntity;
+import org.springframework.security.core.annotation.AuthenticationPrincipal;
 import org.springframework.web.bind.annotation.*;
 
 import java.util.ArrayList;
@@ -90,4 +91,23 @@ public class CompetitionController {
     public ResponseEntity<List<Competition>> list(){
         return ResponseEntity.ok(competitionService.list());
     }
+
+    @PostMapping("/{id}/join")
+    public ResponseEntity<Void>  join(@AuthenticationPrincipal Competitor competitor, @PathVariable Long id){
+        Competition competition = competitionService.findByIdOrNull(id);
+        if(competition == null) return ResponseEntity.notFound().build();
+        competition.getMembers().add(competitor);
+        competitionService.save(competition);
+        return ResponseEntity.ok().build();
+    }
+
+    @PostMapping("/{id}/leave")
+    public ResponseEntity<Void>  leave(@AuthenticationPrincipal Competitor competitor, @PathVariable Long id){
+        Competition competition = competitionService.findByIdOrNull(id);
+        if(competition == null) return ResponseEntity.notFound().build();
+        competition.getMembers().remove(competitor);
+        competitionService.save(competition);
+        return ResponseEntity.ok().build();
+    }
+
 }
