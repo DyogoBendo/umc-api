@@ -12,6 +12,10 @@ public class ContestParticipationFormDTOMapper {
         contestParticipation.setPlatform(formDTO.getPlatform());
         contestParticipation.setLink(formDTO.getLink());
         contestParticipation.setEntryType(formDTO.getEntryType());
+        contestParticipation.setComments(formDTO.getComments());
+        contestParticipation.setBadPoints(formDTO.getBadPoints());
+        contestParticipation.setGoodPoints(formDTO.getGoodPoints());
+        contestParticipation.setImprovementIdeas(formDTO.getImprovementIdeas());
         return contestParticipation;
     }
 }

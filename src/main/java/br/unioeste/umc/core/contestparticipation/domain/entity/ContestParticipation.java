@@ -35,4 +35,8 @@ public class ContestParticipation {
 
     @ManyToOne
     private EntryType entryType;
+    private String goodPoints;
+    private String badPoints;
+    private String improvementIdeas;
+    private String comments;
 }

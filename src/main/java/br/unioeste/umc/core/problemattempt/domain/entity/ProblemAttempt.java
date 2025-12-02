@@ -39,6 +39,9 @@ public class ProblemAttempt {
     private Integer observationDifficulty;
     private Integer implementationDifficulty;
     private Integer generalDifficulty;
+    private String tricks;
+    private String generalIdea;
+    private String comments;
 
     @ManyToMany
     private List<Topic> topics;
