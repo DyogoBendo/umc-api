@@ -1,5 +1,6 @@
 package br.unioeste.umc.core.contest.controller;
 
+import br.unioeste.umc.core.contest.domain.dto.ContestFilterDTO;
 import br.unioeste.umc.core.contest.domain.dto.ContestWithProblemsDTO;
 import br.unioeste.umc.core.contest.domain.entity.Contest;
 import br.unioeste.umc.core.contest.mapper.ContestWithProblemsDTOMapper;
@@ -38,8 +39,9 @@ public class ContestController {
     }
 
     @GetMapping
-    public ResponseEntity<List<Contest>> list(){
-        List<Contest> contests = contestService.findAll();
+    public ResponseEntity<List<Contest>> list(ContestFilterDTO filterDTO){
+        Specification<Contest> contestSpecification = contestService.getSpecification(filterDTO);
+        List<Contest> contests = contestService.list(contestSpecification);
         return ResponseEntity.ok(contests);
     }
 }

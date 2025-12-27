@@ -29,6 +29,8 @@ public class Competitor implements UserDetails {
     private String username;
     private String password;
 
+    private String codeforcesHandle;
+
     @Override
     public Collection<? extends GrantedAuthority> getAuthorities() {
         return List.of(new SimpleGrantedAuthority("ROLE_USER"));

@@ -11,7 +11,7 @@ import org.springframework.web.util.UriComponentsBuilder;
 import java.util.List;
 
 @RestController
-@RequestMapping("competitor")
+@RequestMapping("/competitor")
 @AllArgsConstructor
 public class CompetitorController {
     private final CompetitorService competitorService;
